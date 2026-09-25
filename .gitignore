@@ -1,0 +1,5 @@
+# Keep user- and machine-specific agent records out of shared history.
+/.agents/**/*.local*
+
+# Worktrees have their own Git state and must not enter the main checkout's history.
+/.worktrees/
