@@ -8,4 +8,7 @@
 /.agents/**/*.local
 
 # Worktrees have their own Git state and must not enter the main checkout's history.
+# Agents create them under .worktrees/ unless a client's worktree tool has its own
+# default location; Claude Code's tool uses .claude/worktrees/.
 /.worktrees/
+/.claude/worktrees/
