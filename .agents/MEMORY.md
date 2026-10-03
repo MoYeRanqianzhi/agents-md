@@ -5,3 +5,4 @@
 - [English punctuation in AGENTS.md](memory/english-punctuation.md) -- Recall before writing or editing text in AGENTS.md or in the formats it defines, such as MEMORY.md index lines.
 - [This repository is the template source](memory/template-repository.md) -- Recall at the start of any task in this repository, and before filling in or changing the placeholder header of AGENTS.md.
 - [Memory index order](memory/memory-index-order.md) -- Recall before reordering MEMORY.md or proposing an ordering rule for memory indexes.
+- [Memory format follows Claude Code](memory/claude-code-memory-format.md) -- Recall before changing the memory format in AGENTS.md or adding rules about memory names, file names, or index lines.
