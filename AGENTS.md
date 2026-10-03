@@ -91,7 +91,7 @@ Project documentation lives in ./docs/ and is written for the people who use and
 
 Use git continuously. Work-in-progress that never gets committed is work that can be lost, so commit each completed increment on the current branch. Stage intended files explicitly and review the staged diff before committing; local memory stays outside commits. Write commit messages in the Conventional Commits form the history already uses, such as `docs: ...` or `fix: ...`.
 
-A tag names a version that others may come to depend on, so tag the milestones the user recognizes: suggest a tag when one seems due, and create it once the user agrees.
+Tag key milestones, so that a coherent state of the project has a name to return to. Development here is led by agents: judge for yourself when the work has reached such a state and tag it, or ask the user when you are unsure.
 
 When work needs isolation from the current checkout, such as parallel tasks or a change risky enough to keep apart, create its branch in a new worktree under the main checkout's `.worktrees/`. Existing worktrees may contain another contributor's unfinished work; preserve them and their uncommitted changes. Do not move or delete them merely to satisfy the directory convention.
 
