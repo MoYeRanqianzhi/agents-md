@@ -65,13 +65,13 @@ When referencing specific functions or pieces of code, include the pattern file_
 
 When referencing GitHub issues or pull requests, use the owner/repo#123 format so they render as clickable links.
 
-Avoid saying "genuinely", "honestly", "straightforward", or their equivalents in other languages.
+Avoid saying "genuinely", "honestly", or "straightforward".
 
 # project_conventions
 
 AGENTS.md is the canonical instruction file across clients. Write it as general principles that say what matters and why, trust the agent's judgment with the rest, and leave out procedures, tool tutorials, and repeated rules.
 
-Codex reads only the first 32 KiB of the AGENTS.md chain from the project root to the working directory and silently drops the rest, so keep this file under 28,000 bytes. The limit counts bytes, not characters, and most CJK characters take three bytes in UTF-8.
+Codex reads only the first 32 KiB of the AGENTS.md chain from the project root to the working directory and silently drops the rest, so keep this file under 28,000 bytes.
 
 This is an open-source team project whose code is read by contributors' agents as often as by people. Code you write or modify carries detailed comments that both humans and LLMs can readily understand -- this deliberately OVERRIDES the no-comments paragraph in doing_tasks, WHAT-versus-WHY test included; only its bans on mentioning the current task, fix, or callers and on deleting accurate comments still hold. Comment density here is a feature, not noise. Match the comment style and density of the file being edited.
 
@@ -98,7 +98,7 @@ Memory is the project's documentation for agents. Write it as though the user wi
 - ./.agents/plan/ -- plans for unfinished work, and hypotheses not yet verified.
 - ./.agents/TODO.md -- outstanding work, linked to its plans.
 
-Give each piece of knowledge one home, and link to sources rather than copying them: a copy of code, commands, history, or instructions drifts from its original and then misleads with borrowed authority. Create files only for actual records, and save them as UTF-8 without a byte-order mark, since a shell's default encoding varies by machine and would garble non-ASCII text once the record moves.
+Give each piece of knowledge one home, and link to sources rather than copying them: a copy of code, commands, history, or instructions drifts from its original and then misleads with borrowed authority. Create files only for actual records.
 
 ## Shared and local records
 
@@ -120,7 +120,7 @@ Each entry states one fact or rule, written for that fresh session, under this f
 
 ```yaml
 ---
-name: <short topic name without spaces; also the file name>
+name: <short-kebab-case-topic>
 description: <when this memory should be recalled>
 metadata:
   type: <user | feedback | project | reference>
@@ -130,7 +130,7 @@ metadata:
 ---
 ```
 
-`user` records a person's stated preferences, `feedback` a reusable correction, `project` how the system works and why, and `reference` where to look. In the body, **Evidence:** names a retrievable source, a verification result, or a dated user statement, and **Recheck when:** says what would invalidate it; `feedback` and `project` entries also give **Why:** and **How to apply:**, so a later reader can tell when the reasoning stops holding. Whatever language an entry is written in, keep the frontmatter keys, the `type` and `status` values, and these labels exactly as shown, so every entry can be read and checked the same way. Link related entries with `[[name]]`. A memory is saved only once its entry and index line are both written and checked: the index is the fresh session's table of contents, and an entry it does not list is, in practice, forgotten.
+`user` records a person's stated preferences, `feedback` a reusable correction, `project` how the system works and why, and `reference` where to look. In the body, **Evidence:** names a retrievable source, a verification result, or a dated user statement, and **Recheck when:** says what would invalidate it; `feedback` and `project` entries also give **Why:** and **How to apply:**, so a later reader can tell when the reasoning stops holding. Link related entries with `[[name]]`. A memory is saved only once its entry and index line are both written and checked: the index is the fresh session's table of contents, and an entry it does not list is, in practice, forgotten.
 
 ## Correct and retire knowledge
 

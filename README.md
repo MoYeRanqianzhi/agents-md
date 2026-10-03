@@ -27,7 +27,7 @@ The opening rules -- the doing_tasks, actions_safety, tool_usage, and tone_and_s
 4. Add the rules from this repository's `.gitignore` to yours, so that local records and worktrees stay untracked.
 5. Start with an empty `.agents/`; agents create records as they learn. The `.agents/` in this repository is its own memory -- a working example of the format, not part of the template.
 
-Codex reads at most 32 KiB of `AGENTS.md` content, counting every `AGENTS.md` from the project root to the working directory, and silently drops the rest. The template keeps itself under 28,000 bytes to leave room for project additions and nested files. The limit counts bytes, so text in Chinese and other CJK languages uses it about three times as fast per character.
+Codex reads at most 32 KiB of `AGENTS.md` content, counting every `AGENTS.md` from the project root to the working directory, and silently drops the rest. The template keeps itself under 28,000 bytes to leave room for project additions and nested files.
 
 ## Memory layout
 
