@@ -1,5 +1,5 @@
 ---
-name: no-language-convention
+name: No language convention
 description: Recall before proposing or enforcing a rule about which human language agents write in.
 metadata:
   type: project

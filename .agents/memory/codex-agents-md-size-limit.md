@@ -1,5 +1,5 @@
 ---
-name: codex-agents-md-size-limit
+name: Codex AGENTS.md size limit
 description: Recall before growing AGENTS.md or adding nested AGENTS.md files, or when Codex seems to ignore rules near the end of AGENTS.md.
 metadata:
   type: project

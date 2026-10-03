@@ -1,5 +1,5 @@
 ---
-name: memory-index-order
+name: Memory index order
 description: Recall before reordering MEMORY.md or proposing an ordering rule for memory indexes.
 metadata:
   type: feedback
@@ -10,7 +10,7 @@ metadata:
 
 Memory indexes keep entries in the order they were added, and AGENTS.md deliberately states no ordering rule. Append each new index line at the end; do not sort the index.
 
-**Why:** The maintainer judged chronological order more reasonable than sorting by name, and sorting is awkward when names or descriptions are written in Chinese. Leaving the order unstated lets the natural append order stand without adding another rule.
+**Why:** The maintainer judged chronological order more reasonable than sorting by name, and sorting is awkward when titles or descriptions are written in Chinese. Leaving the order unstated lets the natural append order stand without adding another rule.
 
 **How to apply:** Add new lines at the end of the index. If two branches both append and the merge conflicts at the end of the file, keep both lines.
 

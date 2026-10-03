@@ -1,5 +1,5 @@
 ---
-name: template-repository
+name: This repository is the template source
 description: Recall at the start of any task in this repository, and before filling in or changing the placeholder header of AGENTS.md.
 metadata:
   type: project

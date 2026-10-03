@@ -1,5 +1,5 @@
 ---
-name: english-punctuation
+name: English punctuation in AGENTS.md
 description: Recall before writing or editing text in AGENTS.md or in the formats it defines, such as MEMORY.md index lines.
 metadata:
   type: feedback

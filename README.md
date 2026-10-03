@@ -34,7 +34,7 @@ Codex reads at most 32 KiB of `AGENTS.md` content, counting every `AGENTS.md` fr
 | Path | Contents |
 | --- | --- |
 | `.agents/MEMORY.md` | Index of shared memories, one line per entry |
-| `.agents/memory/<name>.md` | One durable topic per file, with YAML frontmatter and evidence |
+| `.agents/memory/<slug>.md` | One durable topic per file, with YAML frontmatter and evidence; English file name, title in any language |
 | `.agents/plan/` | Plans for unfinished work, and hypotheses not yet verified |
 | `.agents/TODO.md` | Outstanding work, linked to its plans |
 | Names with a `.local` segment | Local records, such as `MEMORY.local.md`; ignored by git |
