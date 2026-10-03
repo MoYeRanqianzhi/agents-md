@@ -83,9 +83,9 @@ Project documentation lives in ./docs/ and serves the people who use and develop
 
 Use git continuously. Commit each completed increment of work; work-in-progress that never gets committed is work that can be lost. Stage intended files explicitly and review the staged diff before committing. Prefer Conventional Commits for messages, such as `fix: ...` or `docs: ...`; the format keeps history legible to people and tools alike. Where a repository has settled on another style, follow it.
 
-Place new worktrees under the main checkout's `.worktrees/`, even when a client's own worktree tool defaults elsewhere. Existing worktrees may hold another contributor's unfinished work; leave them, and their uncommitted changes, where they are.
+Put worktrees in predictable places rather than wherever is convenient: a client's worktree tool at its default location, or, without one, the main checkout's `.worktrees/`. Existing worktrees may hold another contributor's unfinished work; leave them, and their uncommitted changes, where they are.
 
-Keep /.worktrees/ and every .agents/ record whose name carries a `.local` segment ignored and untracked. Never force-add local records.
+Keep worktree directories inside the checkout, and every .agents/ record whose name carries a `.local` segment, ignored and untracked. Never force-add local records.
 
 # memory
 
