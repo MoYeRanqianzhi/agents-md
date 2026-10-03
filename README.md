@@ -34,3 +34,7 @@ The `memory` section of `AGENTS.md` defines the entry format and how agents reca
 ## Contributing
 
 `AGENTS.md` is a template, so every change to it reaches the projects that adopt it: keep it general, prefer principles to procedures, and leave out anything specific to one project. Use plain ASCII punctuation, writing a dash as `--`. Commit messages follow Conventional Commits, and releases are tagged `vMAJOR.MINOR.PATCH`.
+
+## License
+
+Released under the [MIT License](LICENSE).
