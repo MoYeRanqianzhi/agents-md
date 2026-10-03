@@ -12,7 +12,7 @@ AGENTS.md uses plain English punctuation: a dash is written `--`, never `—`.
 
 **Why:** The maintainer regards `—` as a Chinese typographic habit, and AGENTS.md is meant to serve every language alike, so it keeps to English punctuation.
 
-**How to apply:** Type `--` wherever a dash is needed, including in upstream prompt text and in the MEMORY.md index separator that AGENTS.md defines, and check that `grep -n '—' AGENTS.md` finds nothing before committing.
+**How to apply:** Type `--` wherever a dash is needed, in every section of AGENTS.md and in the MEMORY.md index separator it defines, and check that `grep -n '—' AGENTS.md` finds nothing before committing.
 
 **Evidence:** Maintainer statements on 2026-10-03, after commit b8a355c had changed two `--` to `—`: first a request to change them back, then the reason, that `—` is a Chinese habit while this file is shared across all languages and therefore uses the English `--`. Commits 3661d87 and 5c80fe3 applied this to AGENTS.md and the memory index.
 

@@ -69,7 +69,7 @@ Avoid saying "genuinely", "honestly", or "straightforward".
 
 # project_conventions
 
-AGENTS.md is the canonical instruction file across clients. The doing_tasks, actions_safety, tool_usage, and tone_and_style sections are adapted from Anthropic's published Claude Code prompt; preserve their text unless explicitly asked to edit it. Write everything else in the same spirit: general principles that say what matters and why, trust the agent's judgment with the rest, and leave out procedures, tool tutorials, and repeated rules.
+AGENTS.md is the canonical instruction file across clients. Write it as general principles that say what matters and why, trust the agent's judgment with the rest, and leave out procedures, tool tutorials, and repeated rules.
 
 Codex reads only the first 32 KiB of the AGENTS.md chain from the project root to the working directory and silently drops the rest, so keep this file under 28,000 bytes.
 
