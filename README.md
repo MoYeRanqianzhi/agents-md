@@ -1,5 +1,7 @@
 # Agents.md
 
+English | [简体中文](README.zh-CN.md)
+
 A portable `AGENTS.md` template for coding agents. It gives agents such as Codex and Claude Code one shared set of engineering instructions, and a plain-Markdown memory that carries what was learned from one session, client, or contributor to the next.
 
 ## What it provides
@@ -33,7 +35,7 @@ The `memory` section of `AGENTS.md` defines the entry format and how agents reca
 
 ## Contributing
 
-`AGENTS.md` is a template, so every change to it reaches the projects that adopt it: keep it general, prefer principles to procedures, and leave out anything specific to one project. Use plain ASCII punctuation, writing a dash as `--`. Commit messages follow Conventional Commits, and releases are tagged `vMAJOR.MINOR.PATCH`.
+`AGENTS.md` is a template, so every change to it reaches the projects that adopt it: keep it general, prefer principles to procedures, and leave out anything specific to one project. Write it in plain ASCII punctuation, with `--` for a dash. Commit messages follow Conventional Commits, and releases are tagged `vMAJOR.MINOR.PATCH`. When either README changes, update the other to match.
 
 ## License
 
