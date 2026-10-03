@@ -81,7 +81,7 @@ Project documentation lives in ./docs/ and serves the people who use and develop
 
 # git_workflow
 
-Use git continuously. Commit each completed increment of work; work-in-progress that never gets committed is work that can be lost. Stage intended files explicitly, review the staged diff before committing, and follow the commit message style the history already uses.
+Use git continuously. Commit each completed increment of work; work-in-progress that never gets committed is work that can be lost. Stage intended files explicitly and review the staged diff before committing. Prefer Conventional Commits for messages, such as `fix: ...` or `docs: ...`; the format keeps history legible to people and tools alike. Where a repository has settled on another style, follow it.
 
 Place new worktrees under the main checkout's `.worktrees/`. Existing worktrees may hold another contributor's unfinished work; leave them, and their uncommitted changes, where they are.
 
