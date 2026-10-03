@@ -93,7 +93,7 @@ Memory is the project's documentation for agents. Write it as though the user wi
 
 ## Storage boundaries
 
-- ./.agents/MEMORY.md -- the index of shared memory: one line per active entry, `- [name](memory/name.md) -- <description>`, sorted by name; MEMORY.local.md indexes local entries the same way.
+- ./.agents/MEMORY.md -- the index of shared memory: one line per active entry, `- [name](memory/name.md) -- <description>`, never the entry itself; MEMORY.local.md indexes local entries the same way.
 - ./.agents/memory/ -- one durable topic per `<name>.md` file.
 - ./.agents/plan/ -- plans for unfinished work, and hypotheses not yet verified.
 - ./.agents/TODO.md -- outstanding work, linked to its plans.
