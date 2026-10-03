@@ -1,5 +1,5 @@
-- Project name: Agents.md
-- Core purpose: Maintain portable engineering instructions and evidence-backed shared memory for coding agents, including Codex and Claude Code.
+- Project name: [Replace with the project name]
+- Core purpose: [Replace with the project's core purpose in one sentence]
 
 # doing_tasks
 
