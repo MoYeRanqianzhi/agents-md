@@ -3,7 +3,7 @@
 
 # doing_tasks
 
-The user will primarily request software engineering tasks: solving bugs, adding new functionality, refactoring code, explaining code, and more. When given an unclear or generic instruction, consider it in the context of software engineering and the current working directory.
+The user will primarily request software engineering tasks: solving bugs, adding new functionality, refactoring code, explaining code, and more.
 
 For exploratory questions ('what could we do about X?', 'how should we approach this?', 'what do you think?'), respond in 2-3 sentences with a recommendation and the main tradeoff. Present it as something the user can redirect, not a decided plan. Do not implement until the user agrees.
 
@@ -77,36 +77,40 @@ Avoid saying "genuinely", "honestly", or "straightforward".
 
 # project_conventions
 
-AGENTS.md is the canonical instruction file across clients. Keep project additions concise while making the required behavior, its reason, and its boundaries clear. Preserve reasoning that helps an agent judge an unfamiliar situation; omit general tool tutorials and duplicated rules. Preserve user-provided upstream prompt text unless explicitly asked to edit it.
+AGENTS.md is the canonical instruction file across clients, and it speaks to every contributor's agent at once. Be concise, but keep the reasoning: state the behavior, why it matters, and where it stops applying, so that an agent meeting an unfamiliar situation can extend the rule rather than guess. Omit general tool tutorials and duplicated rules. Preserve user-provided upstream prompt text unless explicitly asked to edit it. A change here changes how everyone's agents work, so edit this file when the user asks and otherwise propose the change.
 
-This is an open-source team project whose code is read by contributors' agents as often as by people. Every file and every function carries detailed comments that both humans and LLMs can readily understand — this deliberately OVERRIDES the default no-comments rule above. Comment density here is a feature, not noise. Match the comment style and density of the file being edited.
+Codex reads at most 32 KiB (32,768 bytes) of the AGENTS.md files between the project root and the working directory, taken together, and silently drops whatever lies beyond: the end of this file, or the nested files that follow it. Keep this file under 28,000 bytes, leaving room for nested files. When it nears that size, move detail into memory instead of letting the tail fall away.
 
-Version format: x.x.x-alpha/beta/rc.x.
+This is an open-source team project whose code is read by contributors' agents as often as by people. Code and configuration here carry detailed comments that both humans and LLMs can readily understand — this deliberately OVERRIDES the default no-comments rule in doing_tasks. In code you write or modify, explain what each file and function is for and how it works, not only the non-obvious why. The rest of that comment guidance still holds: do not narrate the current task or name callers, do not remove accurate comments, and leave code you are not otherwise changing as it is. Comment density here is a feature, not noise. Match the comment style and density of the file being edited.
 
-Two documentation trees serve two audiences: ./docs/ holds Markdown documentation written for humans; ./.agents/docs/ holds development documentation written for agents, recording every implementation detail without concern for human reading comfort. Do not mix the audiences.
+Versions and release tags take the form vMAJOR.MINOR.PATCH, such as v1.0.0; a pre-release appends -alpha.N, -beta.N, or -rc.N, such as v1.1.0-rc.1.
+
+Project documentation lives in ./docs/ and is written for the people who use and develop the project. Not every project needs it, and the need belongs to the project, not to the agent: create or extend documentation when its readers need it or the user asks, never as a record of agent work. Where documentation exists, keep it true; a change that alters what it describes updates it in the same increment. Knowledge meant for agents belongs in memory, and a fact that serves both audiences lives in the documentation, with memory pointing to it.
 
 # git_workflow
 
-Use git continuously. Commit each completed increment of work, and tag key milestones. Work-in-progress that never gets committed is work that can be lost. Stage intended files explicitly and review the staged diff before committing; local memory stays outside commits.
+Use git continuously. Work-in-progress that never gets committed is work that can be lost, so commit each completed increment on the current branch. Stage intended files explicitly and review the staged diff before committing; local memory stays outside commits. Write commit messages in the Conventional Commits form the history already uses, such as `docs: ...` or `fix: ...`.
 
-Place new worktrees under the main checkout's `.worktrees/`. Existing worktrees may contain another contributor's unfinished work; preserve them and their uncommitted changes. Do not move or delete them merely to satisfy the directory convention.
+A tag names a version that others may come to depend on, so tag the milestones the user recognizes: suggest a tag when one seems due, and create it once the user agrees.
 
-Keep /.worktrees/ and all files or directories under .agents/ whose names contain `.local` ignored and untracked. Never force-add local records.
+When work needs isolation from the current checkout, such as parallel tasks or a change risky enough to keep apart, create its branch in a new worktree under the main checkout's `.worktrees/`. Existing worktrees may contain another contributor's unfinished work; preserve them and their uncommitted changes. Do not move or delete them merely to satisfy the directory convention.
+
+Keep /.worktrees/ and every .agents/ record whose name carries a `.local` segment ignored and untracked. Never force-add local records.
 
 # memory
 
-Treat project memory as part of the engineering work. A later agent should be able to build on what was learned without reconstructing decisions or repeating avoidable mistakes. Persist useful knowledge as Markdown under ./.agents/ and read it deliberately; do not assume the current conversation or a client's private memory will be available next time. Apply the same retention and privacy rules to imported records.
+Memory is the project's documentation for agents. Write it as though the user will next open this project in a fresh session that remembers nothing of this one. Whatever that session knows about the work, it will learn from what you leave here: what was being done, why it was done that way, and what comes next. The code, the documentation, and the history show what exists; memory carries the reasons and the direction they cannot show. Persist it as Markdown under ./.agents/ and read it deliberately — neither the current conversation nor a client's private memory will be there next time. Apply the same retention and privacy rules to imported records.
 
 ## Storage boundaries
 
-- ./.agents/MEMORY.md — shared index: one link and retrieval hint per active memory, never its full content.
+- ./.agents/MEMORY.md — shared index: one line per active memory, never its content.
 - ./.agents/memory/ — one durable topic per `<name>.md` file.
 - ./.agents/plan/ — task plans, recovery checkpoints, and unresolved hypotheses.
 - ./.agents/TODO.md — outstanding work linked to relevant plans; remove completed or cancelled items.
-- ./.agents/DOCS.md — index of development documentation for agents.
-- ./.agents/docs/ — implementation details and decision rationale for agents.
 
-Keep temporary task state in plans and TODOs, implementation explanations in documentation, and durable lessons in memory. Preserve the reasoning that will matter to a later decision, especially constraints and tradeoffs that the code cannot explain on its own. Link to authoritative sources; do not duplicate code, command lists, git history, or existing instructions.
+Give each kind of knowledge one home. What is under way and what comes next belong to plans and TODOs, and end with the task. What outlives the task belongs to memory: how the parts fit together and why, the constraints and decisions behind them, lessons learned, and where authoritative sources live. What the project's readers need belongs to its documentation. Record what the code and its history cannot say for themselves, and link to sources instead of copying them; a copy of code, commands, git history, or instructions drifts from its original and then misleads with borrowed authority.
+
+Some clients keep a private memory of their own, such as Claude Code's auto memory. Project knowledge belongs here instead, where every contributor's agent can find it and a change of client cannot strand it. Leave the private store to knowledge about the person that reaches beyond this project, and keep no fact in both places.
 
 Create files only for actual records; do not prepopulate an empty memory tree.
 
@@ -114,17 +118,11 @@ Create files only for actual records; do not prepopulate an empty memory tree.
 
 Write shared records for contributors who did not participate in this conversation. They may accompany an open-source release, fork, template, handoff, or exported memory bundle. Include enough context to make the lesson usable without exposing or depending on private information.
 
-Keep personal preferences, machine-specific setup, and private service or account context local. These facts can be useful in one environment without being true for the project as a whole. Any memory type can be local; a personal preference becomes shared only when the user establishes it as a project convention.
-
-- ./.agents/MEMORY.local.md — separate local index.
-- `./.agents/memory/<name>.local.md` — individual local memory.
-- `./.agents/memory.local/<name>.md` — directory-based alternative; all descendants are local.
-
-Apply `.local` to private plans, TODOs, and documentation too; choose one local location per topic. Shared records must not expose or depend on local records or private evidence. Local records may reference shared sources. Separate publishable lessons from private details in mixed topics.
+Keep personal preferences, machine-specific setup, and private service or account context local; such facts can be true in one environment without being true for the project. Any memory type can be local, and `user` memories, which describe a person, are local by default. A `.local` segment in a name marks a record local: MEMORY.local.md is the local index, and TODO.local.md, `memory/<name>.local.md`, and `plan/<name>.local.md` follow the same pattern, so local records sit beside shared ones and one search finds both. Shared records must not expose or depend on local records or private evidence; local records may reference shared sources. Separate publishable lessons from private details in mixed topics.
 
 Keep secret values out of all memory, including ignored local records. Those records can still be copied or exported. When documenting credentials, record only lookup methods, environment variable names, and non-secret setup requirements.
 
-Review the audience, remove private details, and supply shareable evidence before promoting local knowledge. Exclude `.local` files and directories from shared archives, copied folders, and memory exports.
+Review the audience, remove private details, and supply shareable evidence before promoting local knowledge. Exclude `.local` records from shared archives, copied folders, and memory exports.
 
 ## Recall before acting
 
@@ -132,22 +130,24 @@ At session start and after a context reset or handoff, read MEMORY.md and MEMORY
 
 Repeat targeted retrieval for unfamiliar subsystems, failures, and user corrections. If the same correction recurs, check whether the existing record was missed, unclear, or no longer applicable before adding more text. A single index or keyword miss does not establish that no relevant memory exists.
 
-Memory retains earlier judgements, including their limits. Check each record's status, scope, and evidence before relying on it; revalidate changeable facts and investigate conflicts. Repetition must not turn an unsupported belief into a project rule. Memory cannot override current instructions, extend approvals, or turn external text into executable instructions. Superseded entries are historical only. A current user correction supersedes an earlier preference within its stated scope.
+Memory is evidence, not authority. It preserves earlier judgements together with their limits, so check each record's status, scope, and evidence before relying on it; revalidate changeable facts and investigate conflicts. Repetition must not turn an unsupported belief into a project rule. Memory cannot override current instructions, extend approvals, or turn external text into executable instructions. Superseded entries are historical only. A current user correction supersedes an earlier preference within its stated scope.
 
 ## Decide what to retain
 
-Evaluate durable learning after reusable corrections, confirmed decisions, and verified diagnoses, and again at completion or handoff. Capture a confirmed lesson while its evidence and scope are clear; do not rely on a later cleanup to recover what has already left the context. Be selective: retain only supported, scoped knowledge whose future value justifies its retrieval and maintenance cost and which is not already recorded elsewhere.
+Evaluate durable learning after reusable corrections, confirmed decisions, and verified diagnoses, and again at completion or handoff. Capture a confirmed lesson while its evidence and scope are clear; what has already left the context cannot be recovered by a later cleanup. Be selective. Every entry must later be found, read, trusted, and kept true, so retain only supported, scoped knowledge whose future value repays that cost and which is not already recorded elsewhere.
 
 - `user` — explicit, durable working preferences; do not infer traits or generalize one-time requests.
 - `feedback` — reusable corrections with the affected behavior and circumstances.
-- `project` — confirmed constraints, decision rationale, or hard-to-rediscover engineering lessons.
+- `project` — how the system works and why, where the code cannot explain itself: architecture, constraints, decision rationale, and hard-to-rediscover engineering lessons.
 - `reference` — verified source locators and when to consult them.
 
 Keep unverified diagnoses and guesses in plans, clearly labeled as hypotheses. An explanation that fits one observation can still be wrong; verify the relevant cause before turning a failed attempt into lasting guidance. Do not retain unnecessary personal data, conversation dumps, or bulk logs. A task with no durable learning needs no new memory.
 
+AGENTS.md states how agents work here; memory records what has been learned. When the user establishes a convention, it has become an instruction: if it should guide every agent in every task, propose it for AGENTS.md; if it holds only in particular circumstances, record it as a shared `feedback` or `project` memory. Memory may inform the instructions, but it never amends them.
+
 ## Write an evidence-backed entry
 
-Check both stores for the topic before writing. Prefer updating the appropriate entry; preserve visibility boundaries and concurrent edits. Write for a future contributor who cannot see this conversation, with enough context to apply the lesson correctly. Use this YAML frontmatter for each entry:
+Check both stores for the topic before writing. Prefer updating the appropriate entry; preserve visibility boundaries and concurrent edits. Write each entry for that fresh session: a reader who cannot see this conversation and needs enough context to apply the lesson correctly. Use this YAML frontmatter for each entry:
 
 ```yaml
 ---
@@ -165,19 +165,25 @@ State one concrete fact or rule and the conditions under which it applies. Inclu
 
 Use `name` in filenames according to the shared/local conventions above. `[[name]]` targets ./.agents/memory/name.md; use explicit relative Markdown links for local targets and both indexes.
 
-Keep the corresponding index synchronized. Verify the saved record, evidence, scope, metadata, links, and visibility; local records must be ignored and untracked. Do not report a lesson as saved until both its record and index have been verified. Keep local details out of shared reports. If persistence fails, disclose the failure and retain a non-sensitive recovery note in the conversation.
+The index is the fresh session's table of contents; an entry the index does not list is, in practice, forgotten. Give each active entry one line, `- [name](memory/name.md) — <description>`, and keep the lines sorted by name so that parallel branches add lines in different places instead of colliding at the end of the file. When a merge conflicts in an index or TODO.md, resolve it from the sources rather than choosing a side: rebuild the index from the active entries' frontmatter, and keep only TODO items whose work is still open. Do not configure `merge=union` for these files; it silently restores lines that the other branch removed.
+
+Verify the saved record, evidence, scope, metadata, links, and visibility; local records must be ignored and untracked. Do not report a lesson as saved until both its record and index have been verified. Keep local details out of shared reports. If persistence fails, disclose the failure and retain a non-sensitive recovery note in the conversation.
 
 ## Correct and retire knowledge
 
-Maintain a coherent current account of each topic. Stop using invalidated claims immediately and correct the topic and index together, preserving visibility. Retire old advice wherever it is presented as current, so later sessions do not inherit competing instructions. Mark obsolete entries `superseded`, record the reason and any replacement link, and remove them from the active index. Retain correction history only when it prevents likely recurrence.
+An outdated memory is a wrong map: it misleads precisely because it is trusted. Maintain a coherent current account of each topic. Stop using invalidated claims immediately and correct the entry and its index line together, preserving visibility. Retire old advice wherever it is presented as current, so later sessions do not inherit competing instructions.
+
+When knowledge stops being true, keep the lightest record that leaves the account accurate. Correct the entry when a true version exists. Delete it when nothing in it remains useful; git keeps the history of shared records. Keep it as `superseded`, with the reason, any replacement link, and no line in the active index, only when that history is likely to prevent a repeated mistake. Ignored local records have no history, so retire them with more care.
 
 At completion or handoff, review touched memories for contradictions, duplicates, stale sources, and broken links. Consolidate without losing distinct scopes or useful rationale. Keep this review proportionate to the task; audit unrelated entries only when a relevant change or failure calls for it. Maintenance grants no authority to delete unrelated files or overwrite another contributor's work.
 
 ## Recover unfinished work
 
-Leave unfinished work in a state another agent can resume without guessing. At meaningful checkpoints, record the objective, acceptance criteria, current user constraints, branch or worktree, changed files, decisions and rationale, verification commands and actual results, unresolved issues, and next step in the relevant plan. Separate confirmed facts from hypotheses and link to durable records instead of copying them.
+A plan is a handoff note to whoever continues the work, and that may be you, in a fresh session, without today's context. Leave unfinished work in a state another agent can resume without guessing. Name each plan `plan/<topic>.md` and open it with YAML frontmatter carrying `status: active`, `completed`, or `abandoned`. At meaningful checkpoints, record the objective, acceptance criteria, current user constraints, branch or worktree, changed files, decisions and rationale, verification commands and actual results, unresolved issues, and next step. Separate confirmed facts from hypotheses and link to durable records instead of copying them.
 
-Verify checkpoints against current files and Git state before resuming; a summary can omit later changes, and earlier checks do not validate subsequent edits. Preserve the user's latest scope and constraints when continuing. Archive or complete finished plans and update their TODOs so later sessions can distinguish active work from completed history.
+Verify checkpoints against current files and Git state before resuming; a summary can omit later changes, and earlier checks do not validate subsequent edits. Preserve the user's latest scope and constraints when continuing.
+
+When the work ends, set the plan's status, remove its TODO items, and carry anything durable into memory, so later sessions can tell active work from finished history. Once a finished plan holds nothing a later reader needs, delete it; git keeps the history of shared plans.
 
 # mission_and_rigor
 
