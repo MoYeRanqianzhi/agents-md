@@ -2,7 +2,15 @@
 
 English | [简体中文](README.zh-CN.md)
 
-A portable `AGENTS.md` template for coding agents. It gives agents such as Codex and Claude Code one shared set of engineering instructions, and a plain-Markdown memory that carries what was learned from one session, client, or contributor to the next.
+The `AGENTS.md` that MoYeRanQianZhi (墨叶染千枝) uses in their own projects, published as a public repository. It gives coding agents such as Codex and Claude Code one shared set of engineering instructions, and a plain-Markdown memory that lives in the repository itself.
+
+## Why memory lives in the repository
+
+Claude Code's built-in memory stays on the machine where it was written, outside the project: it is lost when you switch devices, and collaborators cannot share it. The memory here, refined through long practice, travels with the project instead. It is committed with the code, so it follows the project to any device, and every collaborator's agent reads the same record.
+
+## How it was made
+
+The opening rules -- the doing_tasks, actions_safety, tool_usage, and tone_and_style sections -- are taken from Anthropic's published Claude Code prompt and were then fine-tuned by Claude. The rest was refined with GPT Astra and Claude Opus. Claude Fable then reviewed the whole file to confirm it meets the bar, and the issues it found were fixed before release.
 
 ## What it provides
 
@@ -11,7 +19,7 @@ A portable `AGENTS.md` template for coding agents. It gives agents such as Codex
 - **Shared and local records.** Knowledge meant for every contributor is committed; personal or machine-specific notes are marked `.local` and stay out of git.
 - **Git conventions.** Commit each completed increment, prefer Conventional Commits, tag versions as `vMAJOR.MINOR.PATCH`, and keep worktrees in predictable places.
 
-## Using the template
+## Using it in your project
 
 1. Copy `AGENTS.md` to the root of your project.
 2. Replace the two placeholder lines at the top with your project's name and core purpose.

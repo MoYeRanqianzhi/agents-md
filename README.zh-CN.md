@@ -2,7 +2,15 @@
 
 [English](README.md) | 简体中文
 
-一个可移植的 `AGENTS.md` 模板，面向编码 agent。它为 Codex、Claude Code 等 agent 提供同一套工程指令，以及一个纯 Markdown 的记忆库，让学到的东西能在会话之间、客户端之间、贡献者之间延续下去。
+墨叶染千枝自用的 `AGENTS.md`，以公开仓库的形式发布。它为 Codex、Claude Code 等编码 agent 提供同一套工程指令，以及一个直接存放在仓库里的纯 Markdown 记忆库。
+
+## 为什么让记忆跟着项目走
+
+Claude Code 内置的记忆只保存在写下它的那台机器上，不在项目里：换设备就会丢失，也无法与其他协作者共享。这里的记忆机制经过长时间实践优化，让记忆跟着项目走。记忆随代码一起提交，无论换到哪台设备都在，每位协作者的 agent 读到的也是同一份记录。
+
+## 如何形成
+
+开头的规则（doing_tasks、actions_safety、tool_usage、tone_and_style 四节）直接取自 Anthropic 公开的 Claude Code 提示词，之后由 Claude 进行微调与优化。其余内容分别经过 GPT Astra 和 Claude Opus 优化，最后由 Claude Fable 全文审查，确认水平达标，审查发现的问题已在发布前修复。
 
 ## 提供什么
 
@@ -11,7 +19,7 @@
 - **共享与本地记录。** 面向所有贡献者的知识提交进仓库；个人或特定机器的笔记标记为 `.local`，不进入 git。
 - **Git 约定。** 每完成一个增量就提交，推荐 Conventional Commits，版本 tag 采用 `vMAJOR.MINOR.PATCH`，worktree 放在可预期的位置。
 
-## 使用模板
+## 在你的项目中使用
 
 1. 把 `AGENTS.md` 复制到你的项目根目录。
 2. 把顶部两行占位符替换为项目名称和核心用途。
