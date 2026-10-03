@@ -34,7 +34,7 @@ Codex 最多读取 32 KiB 的 `AGENTS.md` 内容（从项目根目录到工作�
 | 路径 | 内容 |
 | --- | --- |
 | `.agents/MEMORY.md` | 共享记忆的索引，每条一行 |
-| `.agents/memory/<slug>.md` | 每个文件一个长期主题，含 YAML frontmatter 和依据；文件名用英文，标题可用任何语言 |
+| `.agents/memory/*.md` | 每个文件一个长期主题，含 YAML frontmatter 和依据 |
 | `.agents/plan/` | 未完成工作的计划，以及尚未验证的假设 |
 | `.agents/TODO.md` | 待办工作，链接到对应的计划 |
 | 名称带 `.local` 段的文件 | 本地记录，例如 `MEMORY.local.md`；被 git 忽略 |
