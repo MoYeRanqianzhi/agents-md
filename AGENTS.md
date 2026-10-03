@@ -77,7 +77,7 @@ This is an open-source team project whose code is read by contributors' agents a
 
 Tag versions as vMAJOR.MINOR.PATCH, such as v1.0.0, appending -alpha.N, -beta.N, or -rc.N for pre-releases.
 
-Project documentation lives in ./docs/ and serves the people who use and develop the project. Not every project needs it; write it for those readers, never as a record of agent work, and keep it true when a change alters what it describes.
+Project documentation lives in the README and ./docs/ and serves the people who use and develop the project. Not every project needs it; write it for those readers, never as a record of agent work, and keep it true when a change alters what it describes.
 
 # git_workflow
 
