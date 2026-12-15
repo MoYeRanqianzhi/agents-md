@@ -38,6 +38,7 @@ Codex reads at most 32 KiB of `AGENTS.md` content, counting every `AGENTS.md` fr
 | `.agents/plan/` | Plans for unfinished work, and hypotheses not yet verified |
 | `.agents/TODO.md` | Outstanding work, linked to its plans |
 | Names with a `.local` segment | Local records, such as `MEMORY.local.md`; ignored by git |
+| Anything else under `.agents/` | Whatever else is written for agents, such as notes passed between them, in a structure the agents choose |
 
 The `memory` section of `AGENTS.md` explains what memory is for and what makes it trustworthy, and defines the layout and entry format; when to read, write, correct, or retire a memory is left to the agent.
 

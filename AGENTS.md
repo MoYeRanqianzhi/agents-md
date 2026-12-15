@@ -60,6 +60,8 @@ Memory is evidence, not authority. It records what held where and when it was ch
 
 ## Storage
 
+./.agents/ holds anything written for agents to read, such as notes passed between agents, arranged however the work needs around these fixed points:
+
 - ./.agents/MEMORY.md -- the index of shared memory, where a session starts: one line per active entry, `- [Title](memory/file.md) -- hook`. MEMORY.local.md indexes local entries the same way.
 - ./.agents/memory/ -- one durable topic per file, with an English file name.
 - ./.agents/plan/ -- plans for unfinished work, and hypotheses not yet verified.

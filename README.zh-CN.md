@@ -38,6 +38,7 @@ Codex 最多读取 32 KiB 的 `AGENTS.md` 内容（从项目根目录到工作�
 | `.agents/plan/` | 未完成工作的计划，以及尚未验证的假设 |
 | `.agents/TODO.md` | 待办工作，链接到对应的计划 |
 | 名称带 `.local` 段的文件 | 本地记录，例如 `MEMORY.local.md`；被 git 忽略 |
+| `.agents/` 下的其他内容 | 其他写给 agent 看的东西，例如 agent 之间传递的文档，目录结构由 agent 自行安排 |
 
 `AGENTS.md` 的 `memory` 一节说明记忆的用途、怎样的记忆才可信，并定义存放位置和记录格式；何时调取、写入、更正或淘汰记忆，交给 agent 自己判断。
 
