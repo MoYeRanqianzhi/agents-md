@@ -10,11 +10,11 @@ Claude Code 内置的记忆只保存在写下它的那台机器上，不在项�
 
 ## 如何形成
 
-开头的规则（doing_tasks、actions_safety、tool_usage、tone_and_style 四节）直接取自 Anthropic 公开的 Claude Code 提示词，之后由 Claude 进行微调与优化。其余内容分别经过 GPT Astra 和 Claude Opus 优化，最后由 Claude Fable 全文审查，确认水平达标，审查发现的问题已在发布前修复。
+开头的规则（doing_tasks、actions_safety、tone_and_style 三节）起初取自 Anthropic 公开的 Claude Code 提示词，之后由 Claude 进行微调与优化。其余内容分别经过 GPT Astra 和 Claude Opus 优化，随后由 Claude Fable 全文审查，确认水平达标，审查发现的问题已在 v1.0.0 发布前修复。该版本发布后，Claude Opus 参考近期关于不同强弱的模型如何遵循指令、如何使用记忆的研究，精简了全文：只保留真正重要的结果和边界，做法交给 agent 自己决定。
 
 ## 提供什么
 
-- **工程原则。** 如何着手任务、安全行事、使用工具、沟通和验证工作，写成供 agent 凭判断运用的原则，而不是清单。
+- **工程原则。** 如何着手任务、安全行事、沟通和验证工作，写成供 agent 凭判断运用的原则，而不是清单。
 - **共享记忆。** 位于 `.agents/` 下的记忆库，记录之前在做什么、为什么这样做、接下来做什么，让新会话能从上一次停下的地方继续。每条记录都写明依据，以及何时需要重新核实。
 - **共享与本地记录。** 面向所有贡献者的知识提交进仓库；个人或特定机器的笔记标记为 `.local`，不进入 git。
 - **Git 约定。** 每完成一个增量就提交，推荐 Conventional Commits，版本 tag 采用 `vMAJOR.MINOR.PATCH`，worktree 放在可预期的位置。
@@ -39,7 +39,7 @@ Codex 最多读取 32 KiB 的 `AGENTS.md` 内容（从项目根目录到工作�
 | `.agents/TODO.md` | 待办工作，链接到对应的计划 |
 | 名称带 `.local` 段的文件 | 本地记录，例如 `MEMORY.local.md`；被 git 忽略 |
 
-`AGENTS.md` 的 `memory` 一节定义了记录格式，以及 agent 如何调取、写入、更正和淘汰记忆。
+`AGENTS.md` 的 `memory` 一节说明记忆的用途、怎样的记忆才可信，并定义存放位置和记录格式；何时调取、写入、更正或淘汰记忆，交给 agent 自己判断。
 
 ## 参与贡献
 

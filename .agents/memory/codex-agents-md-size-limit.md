@@ -10,7 +10,7 @@ metadata:
 
 Codex CLI reads at most 32,768 bytes of AGENTS.md content, the default `project_doc_max_bytes`, counted across the whole chain of files from the project root to the working directory, and silently drops everything past that point. The size budget in the project_conventions section of AGENTS.md exists because of this limit.
 
-**Why:** Truncation removes the end of the chain first: the closing sections of the root file, or the nested files that follow it. In this repository the end of AGENTS.md holds the memory and mission_and_rigor sections, so an oversized file would leave Codex sessions working without the guidance the project exists to provide, and nothing in the session would reveal it.
+**Why:** Truncation removes the end of the chain first: the closing sections of the root file, or the nested files that follow it. In this repository the end of AGENTS.md holds the memory section, so an oversized file would leave Codex sessions working without the guidance the project exists to provide, and nothing in the session would reveal it.
 
 **How to apply:** After an edit that grows AGENTS.md, check its size in bytes, for example with `wc -c AGENTS.md`; a CRLF checkout adds one byte per line. Where Codex is installed, run `codex debug prompt-input` from the directory you care about and confirm that the last sentence of the last AGENTS.md in the chain appears in the output. Prefer moving detail into memory over raising `project_doc_max_bytes`, since other contributors' Codex installations use the default.
 

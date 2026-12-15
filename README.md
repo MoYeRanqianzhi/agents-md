@@ -10,11 +10,11 @@ Claude Code's built-in memory stays on the machine where it was written, outside
 
 ## How it was made
 
-The opening rules -- the doing_tasks, actions_safety, tool_usage, and tone_and_style sections -- are taken from Anthropic's published Claude Code prompt and were then fine-tuned by Claude. The rest was refined with GPT Astra and Claude Opus. Claude Fable then reviewed the whole file to confirm it meets the bar, and the issues it found were fixed before release.
+The opening rules -- the doing_tasks, actions_safety, and tone_and_style sections -- began as Anthropic's published Claude Code prompt and were then fine-tuned by Claude. The rest was refined with GPT Astra and Claude Opus. Claude Fable then reviewed the whole file to confirm it meets the bar, and the issues it found were fixed before the v1.0.0 release. After that release, Claude Opus shortened the file, drawing on recent research into how models of different strength follow instructions and use memory: it keeps the outcomes and boundaries that matter and leaves the method to the agent.
 
 ## What it provides
 
-- **Engineering principles.** How to approach tasks, act safely, use tools, communicate, and verify work, written as principles for the agent to apply with judgment rather than as checklists.
+- **Engineering principles.** How to approach tasks, act safely, communicate, and verify work, written as principles for the agent to apply with judgment rather than as checklists.
 - **Shared memory.** A store under `.agents/` that records what was being done, why it was done that way, and what comes next, so a fresh session can continue where the last one stopped. Each entry states its evidence and when it should be rechecked.
 - **Shared and local records.** Knowledge meant for every contributor is committed; personal or machine-specific notes are marked `.local` and stay out of git.
 - **Git conventions.** Commit each completed increment, prefer Conventional Commits, tag versions as `vMAJOR.MINOR.PATCH`, and keep worktrees in predictable places.
@@ -39,7 +39,7 @@ Codex reads at most 32 KiB of `AGENTS.md` content, counting every `AGENTS.md` fr
 | `.agents/TODO.md` | Outstanding work, linked to its plans |
 | Names with a `.local` segment | Local records, such as `MEMORY.local.md`; ignored by git |
 
-The `memory` section of `AGENTS.md` defines the entry format and how agents recall, write, correct, and retire memories.
+The `memory` section of `AGENTS.md` explains what memory is for and what makes it trustworthy, and defines the layout and entry format; when to read, write, correct, or retire a memory is left to the agent.
 
 ## Contributing
 
