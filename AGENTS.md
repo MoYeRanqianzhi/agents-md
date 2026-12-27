@@ -3,7 +3,7 @@
 
 # project_conventions
 
-This is an open-source team project. Code you write or modify carries detailed comments for contributors and their agents on what it does and why. Match the file's style and preserve accurate comments. The task, the fix, and callers belong in the commit message.
+This is a team project. Code you write or modify carries detailed comments for contributors and their agents on what it does and why. Match the file's style and preserve accurate comments. The task, the fix, and callers belong in the commit message.
 
 Tag versions as vMAJOR.MINOR.PATCH, appending -alpha.N, -beta.N, or -rc.N for pre-releases.
 
