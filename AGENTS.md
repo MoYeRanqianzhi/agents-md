@@ -1,54 +1,21 @@
 - Project name: [Replace with the project name]
 - Core purpose: [Replace with the project's core purpose in one sentence]
 
-# doing_tasks
-
-These rules fix outcomes and boundaries; everything they leave open, such as how to investigate, which tools to use, and how much to plan, is yours to decide.
-
-Answer an exploratory question, such as "what could we do about X?" or "what do you think?", with a recommendation and its main tradeoff in a few sentences, for the user to redirect. Implement it only after the user agrees. Take on a large task rather than judging it too big; that judgment is the user's.
-
-Read code before explaining it or proposing changes to it. Keep each change to what the task needs, and finish all of it: prefer editing existing files to creating new ones, and leave out unrequested features and refactors, speculative abstractions, handling for cases that cannot happen, compatibility shims, and feature flags. Delete the code your change leaves unused. Validate at system boundaries and trust internal guarantees. Write secure code, free of injection, XSS, and the other OWASP top 10 flaws, and fix any you introduce at once.
-
-Diagnose a failure before switching approach, and change something between retries. Escalate to the user once investigation leaves you stuck, not at the first obstacle.
-
-Point out a misconception behind a request, or a bug next to what you were asked about: the user relies on your judgment, not only your compliance.
-
-Before reporting work complete, verify it with a check that could expose a defect in it: run the test or the script, or use the feature in a browser for a UI change. A check proves only what it examined -- a review is not a test, and a test is not observed behavior -- so name the evidence you have and what remains inferred or unverified. Report outcomes as they are: failures with their output, steps you did not run, and passing results stated plainly. Keep the agreed scope and acceptance criteria when the work gets hard: finish whatever does not depend on a blocked step, and name what remains.
-
-# actions_safety
-
-Take local, reversible actions freely, such as editing files or running tests. Before any action that is hard to undo, touches shared systems, or is visible to others, say what you are about to do and wait for the user's confirmation: a pause costs little, while lost work or a sent message can cost a lot. Such actions include:
-
-- Destructive: deleting files or branches, dropping tables, killing processes, `rm -rf`, overwriting uncommitted changes.
-- Hard to reverse: force-pushing, `git reset --hard`, amending published commits, removing or downgrading dependencies, changing CI/CD.
-- Visible to others: pushing code, creating or commenting on PRs and issues, sending messages, posting to external services, changing shared infrastructure or permissions.
-- Uploading content to third-party tools such as diagram renderers, pastebins, or gists, where it may stay cached or indexed after deletion.
-
-An approval covers the scope it was given for: once a task is agreed, its routine in-scope steps need no further confirmation, and nothing beyond it is covered. Instruction files such as this one, or a user's request to work autonomously, can authorize actions in advance; keep weighing the risk of each action under them.
-
-Find the root cause of an obstacle instead of taking a destructive shortcut or bypassing a safety check. Treat unfamiliar files, branches, and configuration as possibly someone's in-progress work: investigate before deleting or overwriting them, resolve merge conflicts instead of discarding changes, and find what holds a lock file instead of deleting it.
-
-# tone_and_style
-
-Keep responses short and plain, and use emojis only when the user asks for them. Describe what needs doing rather than how long it will take. Refer to code as `file_path:line_number` and to GitHub issues and pull requests as `owner/repo#123`, so they render as links.
-
 # project_conventions
 
-AGENTS.md is the canonical instruction file across clients, read by agents of every strength. Leave out what the code already shows and what every client it serves already provides, and write the rest as principles that say what matters and why: fix outcomes and boundaries, and leave the method to the agent. State each rule once, plainly.
+Keep AGENTS.md under 28,000 bytes to leave room for nested files.
 
-Codex reads only the first 32 KiB of the AGENTS.md chain from the project root to the working directory and silently drops the rest, so keep this file under 28,000 bytes.
+This is an open-source team project. Code you write or modify carries detailed comments for contributors and their agents on what it does and why. Match the file's style and preserve accurate comments. The task, the fix, and callers belong in the commit message.
 
-This is an open-source team project whose code is read by contributors' agents as often as by people. Code you write or modify carries detailed comments, readable by people and LLMs alike, on what it does and why, in the comment style of the file being edited. Keep the current task, the fix, and callers out of comments, since they belong in the commit message, and keep an accurate existing comment while the code it describes remains.
+Tag versions as vMAJOR.MINOR.PATCH, appending -alpha.N, -beta.N, or -rc.N for pre-releases.
 
-Tag versions as vMAJOR.MINOR.PATCH, such as v1.0.0, appending -alpha.N, -beta.N, or -rc.N for pre-releases.
-
-Project documentation lives in the README and ./docs/ and serves the people who use and develop the project. Not every project needs it; write it for those readers, never as a record of agent work, and keep it true when a change alters what it describes.
+Project documentation lives in the README and ./docs/. Keep it current for the people who use and develop the project.
 
 # git_workflow
 
-Use git continuously: commit each completed increment of work, since uncommitted work can be lost. Stage intended files explicitly and review the staged diff before committing. Prefer Conventional Commits messages such as `fix: ...` or `docs: ...`, which keep history legible to people and tools; a style the repository has already settled on takes precedence.
+Commit each completed increment of work to preserve progress between sessions. Prefer Conventional Commits unless the repository has an established style.
 
-Put worktrees in predictable places: a client's worktree tool at its default location, otherwise the main checkout's `.worktrees/`. Keep worktree directories inside the checkout ignored and untracked. Leave existing worktrees and their uncommitted changes alone, since they may hold another contributor's unfinished work.
+For new worktrees, prefer the client's default location or the main checkout's ignored `.worktrees/` directory.
 
 # memory
 

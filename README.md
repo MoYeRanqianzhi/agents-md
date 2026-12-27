@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-The `AGENTS.md` that MoYeRanQianZhi (墨叶染千枝) uses in their own projects, published as a public repository. It gives coding agents such as Codex and Claude Code one shared set of engineering instructions, and a plain-Markdown memory that lives in the repository itself.
+The `AGENTS.md` that MoYeRanQianZhi (墨叶染千枝) uses in their own projects, published as a public repository. It gives coding agents such as Codex and Claude Code a common set of project conventions and a shared Markdown memory in the repository.
 
 ## Why memory lives in the repository
 
@@ -10,14 +10,16 @@ Claude Code's built-in memory stays on the machine where it was written, outside
 
 ## How it was made
 
-The opening rules -- the doing_tasks, actions_safety, and tone_and_style sections -- began as Anthropic's published Claude Code prompt and were then fine-tuned by Claude. The rest was refined with GPT Astra and Claude Opus. Claude Fable then reviewed the whole file to confirm it meets the bar, and the issues it found were fixed before the v1.0.0 release. After that release, Claude Opus shortened the file, drawing on recent research into how models of different strength follow instructions and use memory: it keeps the outcomes and boundaries that matter and leaves the method to the agent.
+The original opening rules drew on Anthropic's published Claude Code prompt and were refined by Claude. GPT Astra and Claude Opus refined the rest. Claude Fable reviewed the file, and the issues it found were fixed before v1.0.0. Claude Opus later shortened the template.
+
+The current version takes a cue from [Freehand](https://arxiv.org/abs/2612.02442). It gives the agent the project's conventions and shared memory, leaving the agent to decide how to approach a task.
 
 ## What it provides
 
-- **Engineering principles.** How to approach tasks, act safely, communicate, and verify work, written as principles for the agent to apply with judgment rather than as checklists.
+- **Project conventions.** Detailed code comments for contributors and their agents, documentation in the README and `docs/`, and release tags in the form `vMAJOR.MINOR.PATCH`.
 - **Shared memory.** A store under `.agents/` that records what was being done, why it was done that way, and what comes next, so a fresh session can continue where the last one stopped. Each entry states its evidence and when it should be rechecked.
 - **Shared and local records.** Knowledge meant for every contributor is committed; personal or machine-specific notes are marked `.local` and stay out of git.
-- **Git conventions.** Commit each completed increment, prefer Conventional Commits, tag versions as `vMAJOR.MINOR.PATCH`, and keep worktrees in predictable places.
+- **Git conventions.** Commit each completed increment so work can resume across sessions. The template suggests a commit style and where to put new worktrees.
 
 ## Using it in your project
 
