@@ -29,7 +29,7 @@ The current version takes a cue from [Freehand](https://arxiv.org/abs/2612.02442
 4. Add the rules from this repository's `.gitignore` to yours, so that local records and worktrees stay untracked.
 5. Start with an empty `.agents/`; agents create records as they learn. The `.agents/` in this repository is its own memory -- a working example of the format, not part of the template.
 
-Codex reads at most 32 KiB of `AGENTS.md` content, counting every `AGENTS.md` from the project root to the working directory, and silently drops the rest. The template keeps itself under 28,000 bytes to leave room for project additions and nested files.
+Codex reads at most 32 KiB of `AGENTS.md` content, counting every `AGENTS.md` from the project root to the working directory, and silently drops the rest.
 
 ## Memory layout
 
